@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>bharathi's portfolio</title>
+<style>
+  /* RESET */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f2f5;
+    color: #222;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* SIDEBAR NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: #0a2540;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+    color: #fff;
+  }
+  nav h2 {
+    font-weight: 700;
+    margin-bottom: 2rem;
+    font-size: 1.75rem;
+    letter-spacing: 2px;
+  }
+  nav a {
+    color: #a0b9d6;
+    padding: 0.75rem 0;
+    text-decoration: none;
+    font-weight: 600;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+  }
+  nav a:hover,
+  nav a.active {
+    color: #fff;
+    border-left: 3px solid #00bfa6;
+    background: rgba(0,191,166,0.1);
+    padding-left: 1rem;
+  }
+
+  /* MAIN CONTENT */
+  main {
+    padding: 3rem 4rem;
+    overflow-y: auto;
+  }
+
+  /* HERO SPLIT */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4rem;
+  }
+  .hero-text {
+    max-width: 600px;
+  }
+  .hero-text h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #0a2540;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+  .hero-text p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: #444;
+  }
+  .hero-text button {
+    padding: 1rem 2.5rem;
+    background: #00bfa6;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 35px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,191,166,0.3);
+    transition: background 0.3s ease;
+  }
+  .hero-text button:hover {
+    background: #008f7f;
+  }
+  .hero-img {
+    max-width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .hero-img img {
+    width: 100%;
+    display: block;
+  }
+
+  /* SECTION TITLES */
+  section h2 {
+    font-weight: 700;
+    color: #0a2540;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    border-bottom: 3px solid #00bfa6;
+    padding-bottom: 0.25rem;
+    max-width: max-content;
+  }
+
+  /* ABOUT */
+  #about p {
+    max-width: 650px;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: #444;
+  }
+
+  /* PROJECTS */
+  #projects {
+    margin-top: 3rem;
+  }
+  .filter-buttons {
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .filter-buttons button {
+    background: #e0e7eb;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    color: #0a2540;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+  }
+  .filter-buttons button.active,
+  .filter-buttons button:hover {
+    background: #00bfa6;
+    color: white;
+    box-shadow: 0 6px 15px rgba(0,191,166,0.3);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 1.75rem;
+  }
+  .project-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.07);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 55px rgba(0,0,0,0.12);
+  }
+  .project-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .project-content {
+    padding: 1.5rem 1.75rem;
+  }
+  .project-content h3 {
+    margin-bottom: 0.7rem;
+    color: #00bfa6;
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  .project-content p {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .project-content a {
+    display: inline-block;
+    margin-top: 1.1rem;
+    font-weight: 700;
+    color: #0a2540;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+  }
+  .project-content a:hover {
+    color: #00bfa6;
+  }
+
+  /* SKILLS */
+  #skills {
+    margin-top: 4rem;
+  }
+  .skill {
+    margin-bottom: 1.8rem;
+    max-width: 600px;
+  }
+  .skill h4 {
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: #0a2540;
+  }
+  .progress-bar {
+    background: #d9e2e9;
+    border-radius: 40px;
+    height: 18px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .progress {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #00bfa6, #00e2a7);
+    border-radius: 40px;
+    transition: width 1.8s ease;
+  }
+
+  /* CONTACT */
+  #contact {
+    margin-top: 4rem;
+  }
+  form {
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  label {
+    font-weight: 700;
+    color: #0a2540;
+  }
+  input, textarea {
+    padding: 0.9rem 1rem;
+    border: 2px solid #cbd5e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    font-family: inherit;
+  }
+  input:focus, textarea:focus {
+    border-color: #00bfa6;
+    outline: none;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+  button[type="submit"] {
+    background: #00bfa6;
+    color: white;
+    font-weight: 700;
+    padding: 1rem;
+    border: none;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,191,166,0.4);
+  }
+  button[type="submit"]:hover {
+    background: #008f7f;
+  }
+
+  /* FOOTER */
+  footer {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 1rem;
+    background: #0a2540;
+    color: #fff;
+    font-weight: 600;
+    margin-top: 3rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    body {
+      grid-template-columns: 1fr;
+    }
+    nav {
+      position: relative;
+      height: auto;
+      flex-direction: row;
+      justify-content: center;
+      padding: 1rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    nav h2 {
+      display: none;
+    }
+    nav a {
+      padding: 0.5rem 1rem;
+      border-left: none;
+      border-bottom: 3px solid transparent;
+    }
+    nav a.active,
+    nav a:hover {
+      border-bottom: 3px solid #00bfa6;
+      background: transparent;
+      padding-left: 0;
+    }
+    main {
+      padding: 2rem 1.5rem;
+    }
+    .hero {
+      flex-direction: column;
+      text-align: center;
+      gap: 2rem;
+    }
+    .hero-text h1 {
+      font-size: 2.8rem;
+    }
+    .hero-img {
+      max-width: 280px;
+      margin: 0 auto;
+      border-radius: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>bharathiKannan</h2>
+  <a href="#about" class="active">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <h1>Hello, I'm BharathiKannan
+        
+      </h1>
+      <p>I'm a passionate developer building sleek and functional web experiences.</p>
+      <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+    </div>
+    <div class="hero-img">
+      <img src="182352693.jpeg" alt="Your photo" />
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I'm a full-stack developer with experience in JavaScript, React, Node.js, and more. I enjoy turning
+      complex problems into simple, beautiful, and intuitive designs.
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="filter-buttons">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="web">Web Apps</button>
+      <button data-filter="mobile">Mobile</button>
+      <button data-filter="design">Design</button>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card" data-category="web">
+        <img src="Screenshot (17).png" alt="Project 1" />
+        <div class="project-content">
+          <h3>stop clock with react</h3>
+          <p>A responsive stop clock site built with React</p>
+          <a href="#" target="_blank">View Project</a>
+        </div>
+      </div>
+      <div class="project-card" data-category="mobile">
+        <img src="Screenshot (21).png" alt="Project 2" />
+        <div class="project-content">
+          <h3>web Security Scanner</h3>
+          <p>build a software for web vulnarubility scanning </p>
+          <a href="#" target="_blank">View Project</a>
+        </div>
+      </div>
+      <div class="project-card" data-category="design">
+        <img src="download.jpeg" alt="Project 3" />
+        <div class="project-content">
+          <h3>phishing dedecter</h3>
+          <p>Create the phishing dedecter for url checking if it safe or not.</p>
+          <a href="#" target="_blank">View Project</a>
+        </div>
+      </div>
+      <div class="project-card" data-category="web">
+        <img src="download.png" alt="Project 4" />
+        <div class="project-content">
+          <h3>email spam dedection</h3>
+          <p>create the email spam dedection app with pyhton.</p>
+          <a href="#" target="_blank">View Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+   </section>
+  <section id="github-project">
+    
+     <h2>github-project</h2>
+     <a href="https://github.com/Bharath-hax">
+        <P>Visit My Github Page</P>
+     </a>
+  </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skill">
+      <h4>HTML & CSS</h4>
+      <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
+    </div>
+    <div class="skill">
+      <h4>JavaScript</h4>
+      <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
+    </div>
+    <div class="skill">
+      <h4>React.js</h4>
+      <div class="progress-bar"><div class="progress" style="width: 80%;"></div></div>
+    </div>
+    <div class="skill">
+      <h4>Node.js</h4>
+      <div class="progress-bar"><div class="progress" style="width: 70%;"></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="event.preventDefault(); alert('Thanks for reaching out! I will get back to you soon.'); this.reset();">
+      <label for="name">Name</label>
+      <input type="text" id="name" required placeholder="Your name" />
+      <label for="email">Email</label>
+      <input type="email" id="email" required placeholder="your.email@example.com" />
+      <label for="message">Message</label>
+      <textarea id="message" required placeholder="Write your message..."></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  
+
+</main>
+
+<footer>
+  &copy; 2025 Your Name. All rights reserved.
+</footer>
+
+<script>
+  // Highlight nav links on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  window.addEventListener('scroll', () => {
+    let scrollY = window.pageYOffset;
+
+    sections.forEach(sec => {
+      const sectionHeight = sec.offsetHeight;
+      const sectionTop = sec.offsetTop - 80;
+      const sectionId = sec.getAttribute('id');
+
+      if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if(link.getAttribute('href') === `#${sectionId}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  });
+
+  // Projects filter functionality
+  const filterButtons = document.querySelectorAll('.filter-buttons button');
+  const projects = document.querySelectorAll('.project-card');
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.getAttribute('data-filter');
+
+      projects.forEach(project => {
+        if(filter === 'all' || project.getAttribute('data-category') === filter) {
+          project.style.display = 'block';
+          setTimeout(() => {
+            project.style.opacity = '1';
+          }, 50);
+        } else {
+          project.style.opacity = '0';
+          setTimeout(() => {
+            project.style.display = 'none';
+          }, 300);
+        }
+      });
+    });
+  });
+
+  // Animate skill progress bars on scroll
+  function animateSkills() {
+    const skills = document.querySelectorAll('.progress');
+    const triggerPoint = window.innerHeight * 0.85;
+
+    skills.forEach(skill => {
+      const skillTop = skill.getBoundingClientRect().top;
+      if(skillTop < triggerPoint) {
+        skill.style.width = skill.style.width || skill.getAttribute('style').replace('width:', '');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', animateSkills);
+  window.addEventListener('load', animateSkills);
+</script>
+
+</body>
+</html>
